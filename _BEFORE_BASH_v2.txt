@@ -1,0 +1,78 @@
+sed -i 's/\r$//' /mnt/c/Users/krissb/Documents/1_projekti/2023_LVM_MAM/dati/skripti/barcodes_1st.txt
+sed -i 's/\r$//' /mnt/c/Users/krissb/Documents/1_projekti/2023_LVM_MAM/dati/skripti/barcodes_1st_test2.txt
+
+chmod +x 01_combine_files_parallel.sh
+./01_combine_files_parallel.sh
+
+cd /mnt/c/Users/krissb/Documents/1_projekti/2023_LVM_MAM/dati/skripti
+chmod +x 02_sequencing_reports.sh
+./02_sequencing_reports.sh
+
+cd /mnt/c/Users/krissb/Documents/1_projekti/2023_LVM_MAM/dati/skripti
+chmod +x 03_preprocessing_QC_chopper_parallel.sh
+./03_preprocessing_QC_chopper_parallel.sh
+
+cd /mnt/c/Users/krissb/Documents/1_projekti/2023_LVM_MAM/dati/skripti
+chmod +x 04_preprocessing_reorient.sh
+./04_preprocessing_reorient.sh
+
+
+
+chmod +x 00_config.sh
+chmod +x 01_stream_concat_and_chopper.sh
+chmod +x 02_tag_demux_trim_nanoplot_fasta.sh
+chmod +x 03_internal_primer_chimera_screen.sh
+chmod +x 04_reorient_keep_primers.sh
+chmod +x 05_run_all.sh
+./05_run_all.sh
+
+
+chmod +x 02_tag_demux_its_tags.sh
+./02_tag_demux_its_tags.sh
+
+chmod +x subsample_fasta_50k.sh
+./subsample_fasta_50k.sh
+
+chmod +x demux_chopperQ30_subsample30k_to_fasta.sh
+./demux_chopperQ30_subsample30k_to_fasta.sh
+
+
+
+################## vecais:###########
+
+
+chmod +x /mnt/c/Users/krissb/Documents/1_projekti/2024_Donis/dati/skripti/01_DFB_preprocessing_combine.sh
+/mnt/c/Users/krissb/Documents/1_projekti/2024_Donis/dati/skripti/01_DFB_preprocessing_combine.sh
+
+chmod +x /mnt/c/Users/krissb/Documents/1_projekti/2024_Donis/dati/skripti/02_DFB_preprocessing_QC_chopper.sh
+/mnt/c/Users/krissb/Documents/1_projekti/2024_Donis/dati/skripti/02_DFB_preprocessing_QC_chopper.sh
+
+#python 03_reorient_ITS.py
+
+chmod +x /mnt/c/Users/krissb/Documents/1_projekti/2024_Donis/dati/skripti/04_DFB_preprocessing_reorient.sh
+/mnt/c/Users/krissb/Documents/1_projekti/2024_Donis/dati/skripti/04_DFB_preprocessing_reorient.sh
+
+chmod +x /mnt/c/Users/krissb/Documents/1_projekti/2024_Donis/dati/skripti/run_all_scripts.sh
+/mnt/c/Users/krissb/Documents/1_projekti/2024_Donis/dati/skripti/run_all_scripts.sh
+vai ari:
+/mnt/c/Users/krissb/Documents/1_projekti/2024_Donis/dati/skripti/run_all_scripts.sh > master_run.log 2>&1
+
+vai arī:
+bash /mnt/c/Users/krissb/Documents/1_projekti/2024_Donis/dati/skripti/01_DFB_preprocessing_combine.sh ; \
+bash /mnt/c/Users/krissb/Documents/1_projekti/2024_Donis/dati/skripti/02_DFB_preprocessing_QC_chopper_parallel.sh ; \
+bash /mnt/c/Users/krissb/Documents/1_projekti/2024_Donis/dati/skripti/04_DFB_preprocessing_reorient.sh
+
+
+############ pedeja versija ################
+ont
+chmod +x 00_config.sh
+chmod +x 01_stream_concat_and_chopper.sh
+chmod +x 02_tag_demux_trim_nanoplot_fasta.sh
+chmod +x 03_internal_primer_chimera_screen.sh
+chmod +x 04_reorient_keep_primers.sh
+chmod +x 05_run_all.sh
+./05_run_all.sh
+
+
+
+
